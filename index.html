@@ -182,7 +182,7 @@ main section[hidden]{display:none}
   <h2>The weekend</h2>
   <p class="lead">Your flights, airport transfers and two nights' accommodation are our shout, and we've planned a weekend of activities just for you. Dates are yours to pick, and anything can be swapped for a nap.</p>
   <figure class="trailer">
-    <video id="trailer" src="img/itinerary.mp4" poster="img/itinerary-poster.jpg" controls playsinline preload="metadata"></video>
+    <video id="trailer" src="itinerary.mp4" poster="itinerary-poster.jpg" controls playsinline preload="metadata"></video>
     <figcaption>Sound on! Press play, or jump straight to a day:</figcaption>
     <div class="chaps" id="chaps"></div>
   </figure>
@@ -442,7 +442,7 @@ const art={
 };
 /* face cut-outs placed into illustrated scenes: head(name, centre x, top y, height) */
 const ratio={jess:.55,macca:.74,cait:.71,chris:.62};
-const head=(n,x,y,h)=>{const w=h*ratio[n];return `<image href="img/face-${n}.png" x="${x-w/2}" y="${y}" width="${w}" height="${h}"/>`};
+const head=(n,x,y,h)=>{const w=h*ratio[n];return `<image href="face-${n}.png" x="${x-w/2}" y="${y}" width="${w}" height="${h}"/>`};
 const body=(x,y,c,w=34,h=60)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="${w/2.4}" fill="${c}"/>`;
 const scene={
  luna:`<svg viewBox="0 0 200 250" role="img" aria-label="Jess and Macca in a Luna Park ferris wheel gondola"><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc1d3"/><stop offset="1" stop-color="#e83a6e"/></linearGradient></defs><rect width="200" height="250" fill="url(#gl)"/>
@@ -494,18 +494,18 @@ const scene={
   ${[[14,196,'#e83a6e'],[44,200,'#f6b628'],[62,198,'#2f7a3b'],[94,194,'#e83a6e'],[108,200,'#0d4a7a'],[140,196,'#f6b628'],[156,202,'#c96d4b'],[186,196,'#e83a6e']].map(([x,y,c])=>`<path d="M${x-6} ${y} q6 -10 12 0" fill="none" stroke="#07243d" stroke-width="1.5"/><rect x="${x-10}" y="${y}" width="20" height="24" rx="2" fill="${c}"/>`).join('')}</svg>`
 };
 const wall=[
- {img:'img/rescue.jpg',alt:'A Bondi surf rescue lifeguard carrying one of us up the beach while the others laugh',cap:'Surf rescue. Totally necessary'},
- {img:'img/opera.jpg',alt:'The four of us grinning in front of the Sydney Opera House',cap:'The Opera House, looking very cultured'},
+ {img:'rescue.jpg',alt:'A Bondi surf rescue lifeguard carrying one of us up the beach while the others laugh',cap:'Surf rescue. Totally necessary'},
+ {img:'opera.jpg',alt:'The four of us grinning in front of the Sydney Opera House',cap:'The Opera House, looking very cultured'},
  {sc:'icebergs',cap:'Surfing between the flags, obviously'},
- {img:'img/luna.jpg',alt:'The four of us at the Luna Park entrance with the giant face and ferris wheel',cap:'Luna Park. Big face, bigger grins'},
- {img:'img/bridge.jpg',alt:'Selfie of the four of us with the Harbour Bridge behind',cap:'Obligatory Harbour Bridge selfie'},
+ {img:'luna.jpg',alt:'The four of us at the Luna Park entrance with the giant face and ferris wheel',cap:'Luna Park. Big face, bigger grins'},
+ {img:'bridge.jpg',alt:'Selfie of the four of us with the Harbour Bridge behind',cap:'Obligatory Harbour Bridge selfie'},
  {sc:'surry',cap:'Surry Hills shopping spree'},
- {img:'img/ferry.jpg',alt:'The four of us in sunglasses on the deck of a Manly ferry',cap:'The Manly ferry crew'},
- {img:'img/bondi.jpg',alt:'The four of us on Bondi Beach with a lifeguard',cap:'Bondi, with our new lifeguard mate'},
- {img:'img/tower.jpg',alt:'The four of us toasting at dinner high above the harbour at dusk',cap:'Dinner with a view at Sydney Tower Eye'},
- {img:'img/quay.jpg',alt:'The four of us walking with coffees and ice cream past the Opera House and Harbour Bridge',cap:'Walking the Circular Quay loop'},
- {img:'img/icebergs-real.jpg',alt:'The four of us in the Bondi Icebergs ocean pool with waves crashing behind',cap:'A dip at the iconic Icebergs'},
- {img:'img/mafs.jpg',alt:'The four of us at a harbourside bar, gasping and pointing at a glamorous couple behind us',cap:'Spotted: a MAFS influencer in the wild'}
+ {img:'ferry.jpg',alt:'The four of us in sunglasses on the deck of a Manly ferry',cap:'The Manly ferry crew'},
+ {img:'bondi.jpg',alt:'The four of us on Bondi Beach with a lifeguard',cap:'Bondi, with our new lifeguard mate'},
+ {img:'tower.jpg',alt:'The four of us toasting at dinner high above the harbour at dusk',cap:'Dinner with a view at Sydney Tower Eye'},
+ {img:'quay.jpg',alt:'The four of us walking with coffees and ice cream past the Opera House and Harbour Bridge',cap:'Walking the Circular Quay loop'},
+ {img:'icebergs-real.jpg',alt:'The four of us in the Bondi Icebergs ocean pool with waves crashing behind',cap:'A dip at the iconic Icebergs'},
+ {img:'mafs.jpg',alt:'The four of us at a harbourside bar, gasping and pointing at a glamorous couple behind us',cap:'Spotted: a MAFS influencer in the wild'}
 ];
 const rot=[-2.5,1.8,-1.2,2.4,-2,1.4,-1.6,2,-1,2.2,-2.2,1.2];
 document.getElementById('wall').innerHTML=wall.map((w,i)=>`<figure class="pol" style="--r:${rot[i%12]}deg">${w.img?`<img src="${w.img}" alt="${w.alt}" loading="lazy">`:`<div class="ph scene">${scene[w.sc]}</div>`}<figcaption>${w.cap}${w.soon?`<span class="soon">${w.soon}</span>`:''}</figcaption></figure>`).join('');
